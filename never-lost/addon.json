@@ -1,5 +1,5 @@
 {
   "display_name": "Never Lost",
-  "description": "Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed.",
+  "description": "Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed. The same items survive a death in the void.",
   "deprecated": false
 }

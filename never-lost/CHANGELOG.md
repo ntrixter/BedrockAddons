@@ -11,6 +11,16 @@ version, so the heading has to match exactly: `## [1.0.0] - 2026-11-04`.
 
 ## [Unreleased]
 
+## [1.1.0] - Unreleased
+
+### Added
+
+- Items Never Lost protects survive a death in the void. Fall off an End
+  island, or out of the bottom of any dimension, and they are handed back
+  when you respawn, in the slots they came from where possible. Everything
+  else is lost as usual, and an item with Curse of Vanishing is not brought
+  back. A new setting, **Save them from the void**, is on by default.
+
 ## [1.0.0] - 2026-11-04
 
 ### Added

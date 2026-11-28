@@ -20,6 +20,7 @@ export const DEFAULTS = {
   netherite: true,
   mending: true,
   named_items: false,
+  void_deaths: true,
 };
 
 export function loadSettings() {

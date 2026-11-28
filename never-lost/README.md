@@ -6,6 +6,9 @@ this pack, dropped netherite and anything enchanted with Mending stay where
 they fell until someone picks them up. A setting extends the same protection to
 any item you have renamed at an anvil.
 
+Fall off an End island, or out of the bottom of any dimension, and the same
+items come back to you when you respawn instead of vanishing into the void.
+
 - **Add-on ID:** `never-lost` (kebab-case; also the tag prefix, the
   issue label and the artifact filename)
 - **Minimum Minecraft version:** 1.26.30 (`min_engine_version` in the manifest)
@@ -58,6 +61,7 @@ Packs list. No experimental toggle is needed.
 | Netherite | On | Keeps the netherite items in the table above |
 | Items with Mending | On | Keeps any item enchanted with Mending |
 | Renamed items | Off | Keeps any item given a name at an anvil |
+| Save them from the void | On | Gives the items chosen above back when you respawn after dying in the void |
 
 **Renamed items** is off by default because it covers everything: a renamed
 stack of dirt would never go away either.
@@ -81,11 +85,38 @@ icon, so write the values into
 }
 ```
 
+## Void deaths
+
+Die in the void and everything you carried normally falls with you and is
+destroyed. With **Save them from the void** on, the items the other settings
+protect are handed back when you respawn: into the same inventory or armour
+slot when it is free, anywhere else in your inventory when it is not, and at
+your feet if your inventory is full. A chat line says how many came back.
+Everything else you carried is lost, exactly as without the pack.
+
+It works in every dimension, not only the End: any death below the lowest
+block of the world counts, including being shot or blown up while falling
+through the void.
+
+Minecraft gives a script no warning before a death drops your items, so the
+pack notes what you are carrying, every tick, from the moment you drop below
+the bottom of the world. Any protected item that drops into the void is
+removed at once, so nothing can come back twice.
+
+- **Curse of Vanishing still wins.** An item with it is destroyed on any death,
+  so it is not brought back.
+- **With `keepInventory` on there is nothing to do.** Your items never drop.
+- **Respawn before you close the world.** The items are held only while the
+  world is open. On a server or a shared world, a player who leaves on the
+  death screen gets them back on rejoining, as long as the world has stayed
+  open; closing a single-player world on the death screen loses them.
+
 ## Things worth knowing
 
-**Kept items still die the usual ways.** The pack stops the five-minute timer
-and nothing else. An item that falls into the void or onto a cactus is still
-destroyed. Netherite already survives fire and lava; a Mending or renamed item
+**Kept items on the ground still die the usual ways.** The pack stops the
+five-minute timer and nothing else. A kept item that falls into the void or
+onto a cactus on its own is still destroyed; only items you were carrying when
+you died in the void are saved. Netherite already survives fire and lava; a Mending or renamed item
 that is not netherite does not.
 
 **Only items on the ground are covered.** Items in a chest, a hopper or a
@@ -122,6 +153,12 @@ real game:
    minutes; with it off, it despawns.
 7. Netherite dropped before saving and quitting is still there six minutes
    after the world is reloaded.
+8. Jumping off an End island with netherite armour on, a netherite sword in
+   the hotbar and a stack of dirt: on respawn the armour is worn again and the
+   sword is in the same slot; the dirt is gone.
+9. The same in the Overworld below the bedrock floor.
+10. With **Save them from the void** off, nothing comes back.
+11. With `keepInventory` on, nothing is duplicated.
 
 Record what you find in [BEDROCK-NOTES.md](../BEDROCK-NOTES.md).
 
@@ -209,7 +246,7 @@ disables every other pack on that world.
 [
   {
     "pack_id": "8a0e40f4-750a-45fc-9975-96382613e356",
-    "version": [1, 0, 0]
+    "version": [1, 1, 0]
   }
 ]
 ```
@@ -221,7 +258,7 @@ Every release's notes carry this same block with the version already filled in.
 > is `format_version` 3, where versions are SemVer strings, and it is not yet
 > settled whether `world_behavior_packs.json` must match that form — see the
 > UNVERIFIED note in [BEDROCK-NOTES.md](../BEDROCK-NOTES.md). If the array above
-> is rejected, use `"version": "1.0.0"` instead. The two files have to agree.
+> is rejected, use `"version": "1.1.0"` instead. The two files have to agree.
 
 ## Updating or removing this add-on
 
