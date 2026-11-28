@@ -2,9 +2,9 @@
   "format_version": 3,
   "header": {
     "name": "Never Lost",
-    "description": "v1.0.0 - Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed.",
+    "description": "v1.1.0 - Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed. Die in the void and they come back when you respawn.",
     "uuid": "8a0e40f4-750a-45fc-9975-96382613e356",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "min_engine_version": "1.26.30"
   },
   "modules": [
@@ -12,7 +12,7 @@
       "type": "script",
       "language": "javascript",
       "uuid": "45f7c97e-0ab5-45e1-b9eb-ea14b023a82b",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "entry": "scripts/main.js"
     }
   ],
@@ -68,6 +68,16 @@
     {
       "type": "label",
       "text": "§7Any item given a name at an anvil, whatever it is made of. Off by default: a renamed stack of dirt would never go away either.§r"
+    },
+    {
+      "type": "toggle",
+      "text": "Save them from the void",
+      "name": "never_lost:void_deaths",
+      "default": true
+    },
+    {
+      "type": "label",
+      "text": "§7Die in the void, such as falling off an End island, and the items chosen above come back to you when you respawn. Everything else is lost as usual. Closing the world on the death screen loses them.§r"
     }
   ]
 }
