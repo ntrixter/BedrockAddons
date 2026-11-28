@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T20:54:16Z",
+  "generated_at": "2026-11-28T04:53:50Z",
   "repository": "ntrixter/BedrockAddons",
   "addons": {
     "bottles-of-xp": {
@@ -129,15 +129,15 @@
     },
     "never-lost": {
       "display_name": "Never Lost",
-      "description": "Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed.",
+      "description": "Dropped netherite and anything enchanted with Mending never despawn, and optionally neither do items you have renamed. The same items survive a death in the void.",
       "deprecated": false,
       "latest_stable": {
-        "version": "1.0.0",
-        "tag": "never-lost-v1.0.0",
-        "filename": "never-lost-1.0.0.mcpack",
-        "download_url": "https://github.com/ntrixter/BedrockAddons/releases/download/never-lost-v1.0.0/never-lost-1.0.0.mcpack",
-        "sha256": "1abfb7d699ae7b87e33ea11b42da3bde94c60a59ed1c97e8984cbd7860acbb33",
-        "published_at": "2026-11-04T20:53:51Z",
+        "version": "1.1.0",
+        "tag": "never-lost-v1.1.0",
+        "filename": "never-lost-1.1.0.mcpack",
+        "download_url": "https://github.com/ntrixter/BedrockAddons/releases/download/never-lost-v1.1.0/never-lost-1.1.0.mcpack",
+        "sha256": "c69a2799015c31aef03868f55ede419f5b24b9f64774b189b22034e93d6bf815",
+        "published_at": "2026-11-28T04:53:32Z",
         "min_engine_version": [
           1,
           26,
@@ -149,7 +149,7 @@
             "type": "data",
             "version": [
               1,
-              0,
+              1,
               0
             ],
             "folder": "never-lost_BP"
